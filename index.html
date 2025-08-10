@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulb Toggler</title>
+</head>
+
+<style>
+
+    #body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background-color: black;
+    }
+    .main-container {
+        width: 450px;
+        height: 450px;
+        background-color: grey;
+        border-radius: 20px;
+        display: flex;
+        justify-content: start;
+        align-items: center;
+    }
+
+    #offLamp {
+        height: 300px;
+    }
+
+    .imgbtn {
+        height: 80px;
+    }
+
+    .offbtn {
+        border: none;
+        border-radius: 10px;
+        background-color: grey;
+        cursor: pointer;
+    }
+
+    .main-text {
+        color: white;
+    }
+</style>
+<body id="body">
+
+    <h1 class="main-text">Bulb Toggler</h1>
+
+    <div class="main-container" id="main-cont">
+        <img src="offLamp.png" alt = "offbulb" id="offLamp">
+        <button class="offbtn" id="btn" onclick="togglebulb()"><img class="imgbtn" src="offbtn.png"></button>
+    </div>
+    
+
+    <script>
+
+        let ismode = false;
+        function togglebulb() {
+            ismode = !ismode;
+
+            if (ismode != false) {
+                const lampimg = document.getElementById("offLamp");
+                const btn = document.getElementById("btn");
+                const maincont = document.getElementById("main-cont");
+                lampimg.src = "onLamp.png";
+                btn.innerHTML = "<img src='onbtn.png' class='imgbtn'>";
+                maincont.style.backgroundColor = "orange";
+                btn.style.backgroundColor = "orange";
+                
+            } else {
+                const lampimg = document.getElementById("offLamp");
+                const btn = document.getElementById("btn");
+                const maincont = document.getElementById("main-cont");
+                lampimg.src = "offlamp.png";
+                btn.innerHTML = "<img src='offbtn.png' class='imgbtn'>";
+                maincont.style.backgroundColor = "grey";
+                btn.style.backgroundColor = "grey";
+
+            }
+            
+
+
+
+
+        }
+    </script>
+</body>
+</html>
